@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<configuration>
+ 
+    <property name="DEV_HOME" value="logs" />
+ 
+    <!-- Console Appender -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>
+                %-5p|%date{ISO8601}|%X{Slf4jMDCFilter.UUID}|%logger{0}|%M|%m%ex%n
+            </pattern>
+        </encoder>
+    </appender>
+ 
+    <!-- Info Level File Appender with size and time-based rolling -->
+    <appender name="FILE-AUDIT" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${DEV_HOME}/booking-app-api-service.app.log</file>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>INFO</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>
+                %-5p|%date{ISO8601}|%X{Slf4jMDCFilter.UUID}|%logger{0}|%M|%m%ex%n
+            </pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${DEV_HOME}/archived/pos-app.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+ 
+    <!-- Error Level File Appender -->
+    <appender name="FILE-ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${DEV_HOME}/booking-app-api-service-error.log</file>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>
+                %-5p|%date{ISO8601}|%X{Slf4jMDCFilter.UUID}|%logger{0}|%M|%m%ex%n
+            </pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${DEV_HOME}/archived/pos-error.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+ 
+    <!-- Logger for com.pos -->
+    <logger name="com.artcode.booking.app" level="INFO" additivity="false">
+        <appender-ref ref="FILE-AUDIT" />
+        <appender-ref ref="STDOUT" />
+    </logger>
+ 
+    <logger name="com.artcode.booking.app" level="ERROR" additivity="false">
+        <appender-ref ref="FILE-ERROR" />
+        <appender-ref ref="STDOUT" />
+    </logger>
+ 
+    <!-- Single Root Logger -->
+    <root level="INFO">
+        <appender-ref ref="FILE-AUDIT" />
+        <appender-ref ref="FILE-ERROR" />
+        <appender-ref ref="STDOUT" />
+    </root>
+ 
+</configuration>
