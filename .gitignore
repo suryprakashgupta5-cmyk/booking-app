@@ -84,3 +84,4 @@ build/
 ### VS Code ###
 .vscode/
 >>>>>>> branch 'master' of https://suryprakash-artcode@bitbucket.org/artcode-bookingapp/booking-app.git
+src/main/resources/booking-app-account-service.json
