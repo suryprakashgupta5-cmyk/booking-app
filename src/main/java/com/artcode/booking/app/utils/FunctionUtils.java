@@ -38,7 +38,7 @@ public class FunctionUtils {
 	            "  </div>\r\n" + 
 	            "</div></html>";
 	    return msg;
-	}
+	} 
 	
 	public static String fullyBookedMsg(String activityName, String date, String time) {
 	    String msg = "<html><div style=\"font-family: Helvetica,Arial,sans-serif;min-width:1000px;overflow:auto;line-height:2\">\r\n" + 
